@@ -1,0 +1,12 @@
+{
+  "name": "gaggimate-cloudlink-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-06-01",
+  "durable_objects": {
+    "bindings": [{ "name": "MACHINE", "class_name": "Machine" }]
+  },
+  // SQLite-backed Durable Objects are available on the Workers free plan.
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Machine"] }],
+  "observability": { "enabled": true }
+  // DEVICE_TOKEN is a secret: `npx wrangler secret put DEVICE_TOKEN` (or .dev.vars for `wrangler dev`).
+}

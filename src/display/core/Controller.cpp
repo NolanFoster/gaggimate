@@ -35,6 +35,9 @@
 #include <display/plugins/WifiStaWatchdogPlugin.h>
 #include <display/plugins/mDNSPlugin.h>
 #endif
+#if defined(GAGGIMATE_CLOUDLINK) && !defined(GAGGIMATE_SIM) // spike, see docs/cloudlink-spike.md
+#include <display/plugins/CloudLinkPlugin.h>
+#endif
 #include <display/util/PsramAllocator.h>
 #if defined(GAGGIMATE_HEADLESS)
 #include <display/drivers/HeadlessDriver.h>
@@ -124,6 +127,9 @@ void Controller::setup() {
     pluginManager->registerPlugin(new AutoWakeupPlugin());
     pluginManager->registerPlugin(new CleaningSchedulePlugin());
     pluginManager->registerPlugin(new SetupWizardPlugin());
+#if defined(GAGGIMATE_CLOUDLINK) && !defined(GAGGIMATE_SIM)
+    pluginManager->registerPlugin(new CloudLinkPlugin());
+#endif
     pluginManager->setup(this);
 
     pluginManager->on("profiles:profile:save", [this](Event const &event) {
